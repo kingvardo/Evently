@@ -1,0 +1,301 @@
+{% extends 'Evently/base.html' %}
+{% load static %}
+{% block content %}
+
+  <main class="main">
+
+    <!-- Page Title -->
+     <div class="page-title dark-background" style="background-image: url({% static 'assets/img/events/showcase-9.webp' %});">
+      <div class="container position-relative">
+        <h1>Schedule</h1>
+        <p>Esse dolorum voluptatum ullam est sint nemo et est ipsa porro placeat quibusdam quia assumenda numquam molestias.</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Schedule</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+   <!-- Schedule Section -->
+    <section id="schedule" class="schedule section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>Schedule</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <!-- Day Selector -->
+        <div class="schedule-tabs">
+          <ul class="nav nav-pills justify-content-center mb-5">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#schedule-day1">Day 1 - March 15</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#schedule-day2">Day 2 - March 16</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#schedule-day3">Day 3 - March 17</button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Schedule Content -->
+        <div class="tab-content schedule-content">
+
+          <!-- Day 1 Schedule -->
+          <div class="tab-pane fade show active" id="schedule-day1">
+
+            <!-- Track Headers -->
+            <div class="track-headers">
+              <div class="track-header development">
+                <i class="bi bi-code-slash"></i>
+                <span>Development Track</span>
+              </div>
+              <div class="track-header design">
+                <i class="bi bi-palette"></i>
+                <span>Design Track</span>
+              </div>
+              <div class="track-header business">
+                <i class="bi bi-briefcase"></i>
+                <span>Business Track</span>
+              </div>
+            </div>
+
+            <div class="schedule-timeline">
+
+              <!-- Time Slot 1 -->
+               {% for item in day1 %}
+              <div class="time-slot">
+                <div class="time-label">
+                  <span class="time">{{item.start_time| date:"g:i A"}}</span>
+                  <span class="duration">{{item.duration }}</span>
+                </div>
+                <div class="sessions-row">
+                  <div class="session-card keynote" colspan="3"{{ item.event_type}} {{item.track}}>
+                    <div class="session-type">
+                      <i class="bi bi-megaphone"></i>
+                      <span>{{item.get_event_type_display}}</span>
+                    </div>
+                    <h4>{{item.title}}</h4>
+
+                    {% if item.speaker %}
+                    <div class="speaker">
+                      <img src=" {{ item.speaker.photo.url }}" alt="Speaker" class="speaker-image">
+                      <div class="speaker-details">
+                        <h5>{{ item.speaker.name}}</h5>
+                        <span>{{ item.speaker.position}}</span>
+                      </div>
+                    </div>
+                    {% endif %}
+
+                    <p>{{item.description}}</p>
+                    <div class="session-meta">
+                      {% if item.venue %}
+                      <span class="venue">{{ item.venue.title }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+
+              
+              <!-- Break -->
+              <div class="time-slot break-slot">
+                <div class="time-label">
+                  <span class="time">11:15 AM</span>
+                  <span class="duration">30 min</span>
+                </div>
+                <div class="sessions-row">
+                  <div class="session-card break">
+                    <div class="session-type">
+                      <i class="bi bi-cup-hot"></i>
+                      <span>Break</span>
+                    </div>
+                    <h4>Coffee Break &amp; Networking</h4>
+                    <div class="session-meta">
+                      <span class="venue">Main Lobby</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div><!-- End Day 1 --> 
+
+          <!-- Day 2 Schedule -->
+          <div class="tab-pane fade" id="schedule-day2">
+
+            <div class="track-headers">
+              <div class="track-header development">
+                <i class="bi bi-code-slash"></i>
+                <span>Development Track</span>
+              </div>
+              <div class="track-header design">
+                <i class="bi bi-palette"></i>
+                <span>Design Track</span>
+              </div>
+              <div class="track-header business">
+                <i class="bi bi-briefcase"></i>
+                <span>Business Track</span>
+              </div>
+            </div>
+
+            <div class="schedule-timeline">
+
+               {% for item in day2 %}
+                <div class="time-slot">
+                <div class="time-label">
+                  <span class="time">{{ item.start_time| date:"g:i A"}}</span>
+                  <span class="duration">{{ item.duration }}</span>
+                </div>
+                <div class="sessions-row">
+                  <div class="session-card keynote" {{ item.event_type}} {{item.track}}>
+                    <div class="session-type">
+                      <i class="bi bi-megaphone"></i>
+                      <span>{{item.get_event_type_display}}</span>
+                    </div>
+                    <h4>{{item.title}}</h4>
+
+                    {% if item.speaker %}
+                    <div class="speaker">
+                      <img src=" {{ item.speaker.photo.url }}" alt="Speaker" class="speaker-image">
+                      <div class="speaker-details">
+                        <h5>{{ item.speaker.name}}</h5>
+                        <span>{{ item.speaker.position}}</span>
+                      </div>
+                    </div>
+                    {% endif %}
+
+                    <p>{{item.description}}</p>
+                    <div class="session-meta">
+                      {% if item.venue %}
+                      <span class="venue">{{ item.venue.title }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+
+            </div>
+          </div><!-- End Day 2 --> 
+
+          <!-- Day 3 Schedule -->
+          <div class="tab-pane fade" id="schedule-day3">
+
+            <div class="track-headers">
+              <div class="track-header development">
+                <i class="bi bi-code-slash"></i>
+                <span>Development Track</span>
+              </div>
+              <div class="track-header design">
+                <i class="bi bi-palette"></i>
+                <span>Design Track</span>
+              </div>
+              <div class="track-header business">
+                <i class="bi bi-briefcase"></i>
+                <span>Business Track</span>
+              </div>
+            </div>
+
+            <div class="schedule-timeline">
+
+               {% for item in day3 %}
+              <div class="time-slot">
+                <div class="time-label">
+                  <span class="time">{{item.start_time| date:"g:i A"}}</span>
+                  <span class="duration">{{item.duration }}</span>
+                </div>
+                <div class="sessions-row">
+                  <div class="session-card workshop"{{ item.event_type}} {{item.track}}>
+                    <div class="session-type">
+                      <i class="bi bi-tools"></i>
+                      <span>{{item.get_event_type_display}}</span>
+                    </div>
+                    <h4>{{item.title}}</h4>
+
+                    {% if item.speaker %}
+                    <div class="speaker">
+                      <img src=" {{ item.speaker.photo.url }}" alt="Speaker" class="speaker-image">
+                      <div class="speaker-details">
+                        <h5>{{ item.speaker.name}}</h5>
+                        <span>{{ item.speaker.position}}</span>
+                      </div>
+                    </div>
+                     {% endif %}
+
+                    <p>{{item.description}}</p>
+                    <div class="session-meta">
+                      {% if item.venue %}
+                      <span class="venue">{{ item.venue.title }}</span>
+                      <span class="level beginner">Beginner</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+
+              {% comment %} <div class="time-slot">
+                <div class="time-label">
+                  <span class="time">12:00 PM</span>
+                  <span class="duration">45 min</span>
+                </div>
+                <div class="sessions-row">
+                  <div class="session-card keynote">
+                    <div class="session-type">
+                      <i class="bi bi-award"></i>
+                      <span>Closing Keynote</span>
+                    </div>
+                    <h4>The Future is Collaborative</h4>
+                    <div class="speaker">
+                      <img src=" {% static 'assets/img/events/speaker-13.webp' %}" alt="Speaker" class="speaker-image">
+                      <div class="speaker-details">
+                        <h5>Jennifer Adams</h5>
+                        <span>CEO, FutureTech</span>
+                      </div>
+                    </div>
+                    <p>In voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat.</p>
+                    <div class="session-meta">
+                      <span class="venue">Main Hall</span>
+                    </div>
+                  </div>
+                </div>
+              </div> {% endcomment %}
+
+            </div>
+          </div><!-- End Day 3 -->
+
+        </div>
+
+        <!-- Download CTA -->
+        <div class="text-center">
+          <div class="download-cta">
+            <h4>Get the Complete Schedule</h4>
+            <p>Download the full agenda as PDF or add events to your calendar</p>
+            <div class="cta-buttons">
+              <a href="#" class="btn btn-primary">
+                <i class="bi bi-download"></i>
+                Download PDF
+              </a>
+              <a href="#" class="btn btn-outline-primary">
+                <i class="bi bi-calendar-plus"></i>
+                Add to Calendar
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Schedule Section -->
+
+  </main>
+
+{% endblock%}

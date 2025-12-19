@@ -1,0 +1,247 @@
+{% extends 'Evently/base.html' %}
+{% load static %}
+{% block content %}
+
+  <main class="main">
+
+    <!-- Page Title -->
+     <div class="page-title dark-background" style="background-image: url({% static 'assets/img/events/showcase-9.webp' %});">
+      <div class="container position-relative">
+        <h1>{{ speaker.name }}</h1>
+        <p>{{ speaker.title }}</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Speaker Details</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Speaker Details 2 Section -->
+    <section id="speaker-details-2" class="speaker-details-2 section">
+
+      <div class="container">
+
+        <div class="row">
+
+          <!-- Speaker Overview -->
+          <div class="col-xl-4 col-lg-5">
+            <div class="speaker-profile-card">
+              <div class="profile-image-wrapper">
+                <img src="{{ speaker.photo.url }}" alt="{{ speaker.name }}" class="img-fluid">
+                <div class="speaker-status">
+                  <span class="status-badge keynote">
+                    <i class="bi bi-mic"></i>
+                    {{ speaker.title }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="profile-content">
+                <h2 class="speaker-name">{{ speaker.name }}</h2>
+                <p class="speaker-title">{{ speaker.position }}</p>
+                <div class="speaker-company">
+                  <i class="bi bi-briefcase"></i>
+                  {{ speaker.company_name }}
+                </div>
+
+                <div class="connection-stats">
+                  <div class="stat-item">
+                    <span class="stat-number">{{ speaker.years_experience }}</span>
+                    <span class="stat-label">Years Experience</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-number">{{ speaker.number_sessions }}</span>
+                    <span class="stat-label">Sessions</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-number">{{ speaker.companies_advised }}</span>
+                    <span class="stat-label">Companies Advised</span>
+                  </div>
+                </div>
+
+                <div class="social-connections">
+                  <a href="{{ speaker.linkedin }}" class="social-btn linkedin">
+                    <i class="bi bi-linkedin"></i>
+                    <span>Connect</span>
+                  </a>
+                  <a href="{{ speaker.twitter }}" class="social-btn twitter">
+                    <i class="bi bi-twitter-x"></i>
+                    <span>Follow</span>
+                  </a>
+                  <a href="{{ speaker.website }}" class="social-btn website">
+                    <i class="bi bi-globe"></i>
+                    <span>Website</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Speaker Details -->
+          <div class="col-xl-8 col-lg-7">
+
+            <!-- Quote Section -->
+            <div class="speaker-highlight">
+              <div class="quote-container">
+                <div class="quote-icon">
+                  <i class="bi bi-chat-quote"></i>
+                </div>
+                <blockquote>
+                  {{ speaker.comments }}
+                </blockquote>
+              </div>
+            </div>
+
+            <!-- Biography -->
+            <div class="speaker-biography">
+              <div class="section-header">
+                <h3>Speaker Biography</h3>
+                <div class="header-line"></div>
+              </div>
+
+              <div class="bio-content">
+                <p>{{ speaker.bio|truncatewords:30 }}</p>
+
+                <div class="expertise-areas">
+                  <h4>Areas of Expertise</h4>
+                  <div class="tags-list">
+                    {% for tag in speaker.expertise_list %}
+                    <span class="expertise-tag">{{ tag }}</span>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Session Schedule -->
+            <div class="session-schedule">
+              <div class="section-header">
+                <h3>Speaking Schedule</h3>
+                <div class="header-line"></div>
+              </div>
+
+              <div class="schedule-timeline">
+                {% for schedule in schedules %}
+
+                {% comment %} <div class="timeline-item featured">
+                  <div class="timeline-marker">
+                    <div class="marker-dot keynote"></div>
+                  </div>
+                  <div class="timeline-content">
+                    <div class="session-tag keynote">Keynote Presentation</div>
+                    <h4 class="session-name">Future of Enterprise Innovation</h4>
+                    <div class="session-meta-grid">
+                      <div class="meta-item">
+                        <i class="bi bi-calendar-event"></i>
+                        <span>April 20, 2024</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-clock"></i>
+                        <span>9:30 - 10:30 AM</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Grand Ballroom</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-people"></i>
+                        <span>500+ Attendees</span>
+                      </div>
+                    </div>
+                    <p class="session-summary">Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus.</p>
+                  </div>
+                </div> {% endcomment %}
+
+                <div class="timeline-item">
+                  <div class="timeline-marker">
+                    <div class="marker-dot workshop"></div>
+                  </div>
+                  <div class="timeline-content">
+                    <div class="session-tag workshop">{{schedule.title}}</div>
+                    <h4 class="session-name">{{schedule.title}}</h4>
+                    <div class="session-meta-grid">
+                      <div class="meta-item">
+                        <i class="bi bi-calendar-event"></i>
+                        <span>{{schedule.date}}</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-clock"></i>
+                        <span>{{schedule.start_time}}</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>{{schedule.event_type}}C</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-people"></i>
+                        <span>50 Participants</span>
+                      </div>
+                    </div>
+                    <p class="session-summary">{{schedule.description}}</p>
+                  </div>
+                </div>
+
+                {% comment %} <div class="timeline-item">
+                  <div class="timeline-marker">
+                    <div class="marker-dot panel"></div>
+                  </div>
+                  <div class="timeline-content">
+                    <div class="session-tag panel">Panel Discussion</div>
+                    <h4 class="session-name">The Digital Transformation Roundtable</h4>
+                    <div class="session-meta-grid">
+                      <div class="meta-item">
+                        <i class="bi bi-calendar-event"></i>
+                        <span>April 21, 2024</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-clock"></i>
+                        <span>11:15 AM - 12:00 PM</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Conference Room A</span>
+                      </div>
+                      <div class="meta-item">
+                        <i class="bi bi-people"></i>
+                        <span>150 Attendees</span>
+                      </div>
+                    </div>
+                    <p class="session-summary">Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil.</p>
+                  </div>
+                </div> {% endcomment %}
+                {% endfor %}
+
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="speaker-cta">
+              <div class="cta-buttons">
+                <a href="#" class="btn-primary">
+                  <i class="bi bi-calendar-plus"></i>
+                  Add to My Schedule
+                </a>
+                <a href="{% url 'speakers' %}" class="btn-secondary">
+                  <i class="bi bi-arrow-left"></i>
+                  All Speakers
+                </a>
+                <a href="#" class="btn-outline">
+                  <i class="bi bi-share"></i>
+                  Share Profile
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Speaker Details 2 Section -->
+
+  </main>
+
+{% endblock %}

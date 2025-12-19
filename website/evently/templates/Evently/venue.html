@@ -1,0 +1,184 @@
+{% extends 'Evently/base.html' %}
+{% load static %}
+{% block content %}
+
+  <main class="main">
+
+    <!-- Page Title -->
+     <div class="page-title dark-background" style="background-image: url({% static 'assets/img/events/showcase-9.webp' %});">
+      <div class="container position-relative">
+        <h1>Venue</h1>
+        <p>{{ venue.name }}</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Venue</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Venue 2 Section -->
+    <section id="venue-2" class="venue-2 section">
+
+      <div class="container">
+
+        <div class="row gy-5">
+
+          <div class="col-lg-6">
+            <div class="venue-image">
+              <img src="{{ venue.image.url }}" alt="{{ venue.name }}" class="img-fluid rounded">
+              <div class="venue-badge">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span> Main Venue </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="venue-content">
+              <h3>{{ venue.name }}</h3>
+              <div class="venue-address">
+                <i class="bi bi-geo-alt"></i>
+                <span>{{ venue.address }}</span>
+              </div>
+
+              <p>{{ venue.description }}</p>
+  
+              <div class="venue-features">
+                <div class="row">
+                  {% if venue.capacity %}
+                  <div class="col-md-6">
+                    <div class="feature-item">
+                      <i class="bi bi-people-fill"></i>
+                      <span>{{ venue.capacity }} Capacity</span>
+                    </div>
+                  </div>
+                  {% endif %}
+
+                  {% if venue.wifi %}
+                  <div class="col-md-6">
+                    <div class="feature-item">
+                      <i class="bi bi-wifi"></i>
+                      <span>High-Speed WiFi</span>
+                    </div>
+                  </div>
+                  {% endif %}
+
+                  {% if venue.parking %}
+                  <div class="col-md-6">
+                    <div class="feature-item">
+                      <i class="bi bi-p-square-fill"></i>
+                      <span> Parking available</span>
+                    </div>
+                  </div>
+                  {% endif %}
+
+                  {% if venue.accessible %}
+                  <div class="col-md-6">
+                    <div class="feature-item">
+                      <i class="bi bi-universal-access"></i>
+                      <span>Fully Accessible</span>
+                    </div>
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="venue-actions">
+                <a href="#" class="btn btn-primary">
+                  <i class="bi bi-map"></i>
+                  Get Directions
+                </a>
+                <a href="{{ venue.map_embed }}" class="btn btn-outline-primary">
+                  <i class="bi bi-building"></i>
+                  Nearby Hotels
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row mt-5">
+          <div class="col-lg-12">
+            <div class="venue-map">
+              <h4>Venue Location</h4>
+              <div class="map-container">
+                <iframe src="{{ venue.map_embed|safe }}" frameborder="0" style="border: 0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-5">
+
+          <div class="col-lg-4">
+            <div class="travel-info">
+              <div class="travel-icon">
+                <i class="bi bi-airplane-fill"></i>
+              </div>
+              <h5>By Air</h5>
+              <p>O'Hare International Airport is 45 minutes away. Direct shuttle service available every 30 minutes from Terminal 1.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="travel-info">
+              <div class="travel-icon">
+                <i class="bi bi-train-front-fill"></i>
+              </div>
+              <h5>By Train</h5>
+              <p>Union Station is just 8 blocks away. Take the Blue Line directly from the airport or downtown connections.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="travel-info">
+              <div class="travel-icon">
+                <i class="bi bi-car-front-fill"></i>
+              </div>
+              <h5>By Car</h5>
+              <p>Convenient access via I-90 and I-94. Complimentary valet parking available for all registered attendees.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row mt-5">
+          <div class="col-lg-12">
+            <div class="accommodation-section">
+              <h4>Recommended Accommodations</h4>
+              <div class="row">
+                {% for hotel in venue.hotels.all|slice:":3" %}
+
+                <div class="col-lg-4">
+                  <div class="hotel-card">
+                    <img src="{{hotel.image.url}}" alt="hotel nearby" class="img-fluid">
+                    <div class="hotel-info">
+                      <h6>{{ hotel.name }}</h6>
+                      <div class="hotel-distance">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>{{hotel.distance_from_venue}}miles from venue</span>
+                      </div>
+                      <div class="hotel-price">
+                        <span>From ${{hotel.price}}/night</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Venue 2 Section -->
+
+  </main>
+
+{% endblock %}

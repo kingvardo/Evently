@@ -1,0 +1,226 @@
+{% extends 'Evently/base.html' %}
+{% load static %}
+{% block content %}
+
+  <main class="main">
+
+    <!-- Page Title -->
+     <div class="page-title dark-background" style="background-image: url({% static 'assets/img/events/showcase-9.webp' %});">
+      <div class="container position-relative">
+        <h1>Speakers</h1>
+        <p>Esse dolorum voluptatum ullam est sint nemo et est ipsa porro placeat quibusdam quia assumenda numquam molestias.</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Speakers</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Speakers Section -->
+    <section id="speakers" class="speakers section">
+
+      <div class="container">
+
+        <div class="speakers-list">
+
+          <div class="row">
+            {% for speaker in speakers %}
+                                                                                                                                                                                                                                                              
+            <div class="col-lg-6 speaker-entry">
+              <div class="speaker-profile">
+                <div class="speaker-meta">
+                  <div class="speaker-photo">
+                    <img src="{{ speaker.photo.url }}" alt="{{ speaker.name }}" class="img-fluid">
+                  </div>
+                  <div class="speaker-info">
+                    <h4>{{ speaker.name }}</h4>
+                    <span class="speaker-position">{{ speaker.position }}</span>
+                    <span class="speaker-org">{{ speaker.company_name }}</span>
+                    <div class="speaker-track">{{ speaker.expertise }}</div>
+                  </div>
+                </div>
+                <div class="speaker-details">
+                  <div class="speaker-topic">
+                    <i class="bi bi-mic"></i>
+                    <span>{{ speaker.title }}</span>
+                  </div>
+                  <p class="speaker-summary">{{ speaker.bio|truncatewords:30 }}</p>
+                  <div class="speaker-actions">
+                    <a href="{% url 'speaker-details' speaker.pk %}" class="profile-btn">Full Biography</a>
+                    <div class="speaker-social">
+                      {% if speaker.linkedin %}
+                      <a href="{{ speaker.linkedin }}" class="social-link"><i class="bi bi-linkedin"></i></a>
+                      {% endif %}
+                      {% if speaker.twitter %}
+                      <a href="{{ speaker.twitter }}" class="social-link"><i class="bi bi-twitter"></i></a>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Speaker Entry -->
+            {% endfor %}
+
+            {% comment %} <div class="col-lg-6 speaker-entry">
+              <div class="speaker-profile">
+                <div class="speaker-meta">
+                  <div class="speaker-photo">
+                    <img src=" {% static 'assets/img/events/speaker-1.webp' %}" alt="Speaker" class="img-fluid">
+                  </div>
+                  <div class="speaker-info">
+                    <h4>Marcus Thompson</h4>
+                    <span class="speaker-position">Blockchain Architect</span>
+                    <span class="speaker-org">CryptoTech Solutions</span>
+                    <div class="speaker-track">Technology</div>
+                  </div>
+                </div>
+                <div class="speaker-details">
+                  <div class="speaker-topic">
+                    <i class="bi bi-mic"></i>
+                    <span>Decentralized Finance: Building the Future</span>
+                  </div>
+                  <p class="speaker-summary">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam.</p>
+                  <div class="speaker-actions">
+                    <a href="#" class="profile-btn">Full Biography</a>
+                    <div class="speaker-social">
+                      <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                      <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Speaker Entry -->
+
+            <div class="col-lg-6 speaker-entry">
+              <div class="speaker-profile">
+                <div class="speaker-meta">
+                  <div class="speaker-photo">
+                    <img src=" {% static 'assets/img/events/speaker-5.webp' %}" alt="Speaker" class="img-fluid">
+                  </div>
+                  <div class="speaker-info">
+                    <h4>Dr. Sophia Chen</h4>
+                    <span class="speaker-position">Innovation Director</span>
+                    <span class="speaker-org">FutureTech Institute</span>
+                    <div class="speaker-track">Innovation</div>
+                  </div>
+                </div>
+                <div class="speaker-details">
+                  <div class="speaker-topic">
+                    <i class="bi bi-mic"></i>
+                    <span>Sustainable Technology Solutions for Tomorrow</span>
+                  </div>
+                  <p class="speaker-summary">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni dolores.</p>
+                  <div class="speaker-actions">
+                    <a href="#" class="profile-btn">Full Biography</a>
+                    <div class="speaker-social">
+                      <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                      <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Speaker Entry -->
+
+            <div class="col-lg-6 speaker-entry">
+              <div class="speaker-profile">
+                <div class="speaker-meta">
+                  <div class="speaker-photo">
+                    <img src=" {% static 'assets/img/events/speaker-10.webp' %}" alt="Speaker" class="img-fluid">
+                  </div>
+                  <div class="speaker-info">
+                    <h4>Robert Martinez</h4>
+                    <span class="speaker-position">UX Research Lead</span>
+                    <span class="speaker-org">Design Collective</span>
+                    <div class="speaker-track">Design</div>
+                  </div>
+                </div>
+                <div class="speaker-details">
+                  <div class="speaker-topic">
+                    <i class="bi bi-mic"></i>
+                    <span>Human-Centered Design in Digital Products</span>
+                  </div>
+                  <p class="speaker-summary">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque.</p>
+                  <div class="speaker-actions">
+                    <a href="#" class="profile-btn">Full Biography</a>
+                    <div class="speaker-social">
+                      <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                      <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Speaker Entry -->
+
+            <div class="col-lg-6 speaker-entry">
+              <div class="speaker-profile">
+                <div class="speaker-meta">
+                  <div class="speaker-photo">
+                    <img src=" {% static 'assets/img/events/speaker-13.webp' %}" alt="Speaker" class="img-fluid">
+                  </div>
+                  <div class="speaker-info">
+                    <h4>Amanda Foster</h4>
+                    <span class="speaker-position">Growth Strategist</span>
+                    <span class="speaker-org">ScaleUp Partners</span>
+                    <div class="speaker-track">Business</div>
+                  </div>
+                </div>
+                <div class="speaker-details">
+                  <div class="speaker-topic">
+                    <i class="bi bi-mic"></i>
+                    <span>Scaling Digital Businesses in 2024</span>
+                  </div>
+                  <p class="speaker-summary">Corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident similique sunt.</p>
+                  <div class="speaker-actions">
+                    <a href="#" class="profile-btn">Full Biography</a>
+                    <div class="speaker-social">
+                      <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                      <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Speaker Entry -->
+
+            <div class="col-lg-6 speaker-entry">
+              <div class="speaker-profile">
+                <div class="speaker-meta">
+                  <div class="speaker-photo">
+                    <img src=" {% static 'assets/img/events/speaker-14.webp' %}" alt="Speaker" class="img-fluid">
+                  </div>
+                  <div class="speaker-info">
+                    <h4>Kevin Park</h4>
+                    <span class="speaker-position">Digital Marketing Expert</span>
+                    <span class="speaker-org">Growth Agency Pro</span>
+                    <div class="speaker-track">Marketing</div>
+                  </div>
+                </div>
+                <div class="speaker-details">
+                  <div class="speaker-topic">
+                    <i class="bi bi-mic"></i>
+                    <span>Next-Gen Marketing Automation Strategies</span>
+                  </div>
+                  <p class="speaker-summary">Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae.</p>
+                  <div class="speaker-actions">
+                    <a href="#" class="profile-btn">Full Biography</a>
+                    <div class="speaker-social">
+                      <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                      <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Speaker Entry --> {% endcomment %}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Speakers Section -->
+
+  </main>
+
+{% endblock %}
